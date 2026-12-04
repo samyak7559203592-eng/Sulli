@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I’m sorry, Unna 🧸</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Dancing+Script:wght@700&display=swap">
+<style>
+:root{--bg1:#f0f9ff;--bg2:#cfe6fa;--ink:#2f7fc1;--soft:#4a6a85;--btn:#5fb0ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Baloo 2',system-ui,sans-serif;background:linear-gradient(170deg,var(--bg1),var(--bg2));color:var(--soft)}
+.p{position:absolute;inset:0;padding:24px 22px;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.p.on{display:flex;animation:in .5s}
+@keyframes in{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+h1{font:800 34px/1.15 'Baloo 2',sans-serif;color:var(--ink)}
+h2{font:700 36px/1.15 'Dancing Script',cursive,serif;color:var(--ink)}
+p{font-size:16px;line-height:1.4}
+.bear{font-size:120px;line-height:1;animation:bob 2s ease-in-out infinite alternate;position:relative}
+@keyframes bob{to{transform:translateY(-10px) rotate(3deg)}}
+.tear{position:absolute;font-size:24px;left:52%;top:55%;animation:tr 1.4s infinite}
+.tear.b{left:30%;animation-delay:.7s}
+@keyframes tr{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(60px)}}
+.btn{border:0;border-radius:28px;background:var(--btn);color:#fff;font:800 18px 'Baloo 2',sans-serif;padding:12px 30px;white-space:nowrap;cursor:pointer;box-shadow:0 6px 16px #5fb0ee55;outline:none}
+.row{position:relative;width:100%;height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px}
+#no{background:#fff;color:var(--soft);box-shadow:0 4px 12px #0001;position:relative;transition:left .25s,top .25s}
+#yes{transition:transform .25s}
+/* promises */
+.pr{width:100%;max-width:320px;height:74px;perspective:600px;cursor:pointer}
+.pr i{display:block;position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d;font-style:normal}
+.pr.f i{transform:rotateY(180deg)}
+.pr b,.pr s{position:absolute;inset:0;border-radius:18px;display:flex;align-items:center;justify-content:center;padding:8px 14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-weight:600;font-size:17px;text-decoration:none;box-shadow:0 5px 14px #2f7fc122}
+.pr b{background:#fff;color:var(--ink)}
+.pr s{background:var(--btn);color:#fff;transform:rotateY(180deg)}
+/* final */
+#face{font-size:130px;line-height:1;cursor:pointer;transition:transform .3s}
+#face.s{animation:pu .8s infinite alternate}
+@keyframes pu{to{transform:scale(1.12)}}
+.fx{position:fixed;pointer-events:none;font-size:26px;animation:fx 1.6s ease-out forwards;z-index:9}
+@keyframes fx{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+</style>
+</head>
+<body>
+
+<section class="p on" id="p0">
+  <div class="bear">🧸<span class="tear">💧</span><span class="tear b">💧</span></div>
+  <h1>I’m really sorry,<br>Unna 🥺</h1>
+  <p>I hate when you’re upset with me.<br>Will you forgive me?</p>
+  <div class="row" id="row">
+    <button class="btn" id="yes" onclick="go(1)">Yes, I do 💙</button>
+    <button class="btn" id="no">No</button>
+  </div>
+</section>
+
+<section class="p" id="p1">
+  <h2>My promises to you</h2>
+  <p>Tap each card 💌</p>
+  <div class="pr" onclick="fl(this)"><i><b>Promise #1 🤍</b><s>I’ll listen to you more 👂</s></i></div>
+  <div class="pr" onclick="fl(this)"><i><b>Promise #2 🤍</b><s>I’ll never leave you sad 🫂</s></i></div>
+  <div class="pr" onclick="fl(this)"><i><b>Promise #3 🤍</b><s>I’ll make you laugh every day 😄</s></i></div>
+  <button class="btn" id="n1" style="display:none" onclick="go(2)">Next 💙</button>
+</section>
+
+<section class="p" id="p2">
+  <div id="face" onclick="smile()">🥺</div>
+  <h2 id="t">Give me a smile?</h2>
+  <p id="m">Tap the face 👆</p>
+</section>
+
+<script>
+var n=0,t0=0,msg=['No','Are you sure? 🥺','Pleeease 🥺','Think again 🧸','Okay… just say yes 💙'],k=0,sc=1;
+function go(i){document.querySelectorAll('.p').forEach(function(e,j){e.classList.toggle('on',i===j)});fx(10)}
+function fl(e){if(e.classList.contains('f'))return;e.classList.add('f');fx(5);if(++n===3)setTimeout(function(){document.getElementById('n1').style.display='block'},700)}
+function fx(c){for(var i=0;i<c;i++){var e=document.createElement('span');e.className='fx';e.textContent=['💙','✨','🩵','💎','⭐'][i%5];e.style.left=(20+Math.random()*60)+'vw';e.style.top=(40+Math.random()*30)+'vh';e.style.setProperty('--x',(Math.random()*120-60)+'px');e.style.setProperty('--y',(-90-Math.random()*120)+'px');e.style.setProperty('--r',(Math.random()*80-40)+'deg');document.body.appendChild(e);setTimeout(function(x){x.remove()},1700,e)}}
+var no=document.getElementById('no'),yes=document.getElementById('yes');
+function dodge(ev){ev.preventDefault();k=Math.min(k+1,msg.length-1);no.textContent=msg[k];sc=Math.min(sc+.1,1.4);yes.style.transform='scale('+sc+')';var r=document.getElementById('row').getBoundingClientRect();no.style.left=(Math.random()*100-50)+'px';no.style.top=(Math.random()*50-10)+'px'}
+no.addEventListener('pointerdown',dodge);no.addEventListener('mouseenter',dodge);
+function smile(){var f=document.getElementById('face');if(f.classList.contains('s'))return;f.textContent='😊';f.classList.add('s');document.getElementById('t').textContent='Keep smiling, Unna 😊';document.getElementById('m').innerHTML='Your smile is my favourite thing in the world.<br>I love you, always 💙<br><br><b style="color:var(--ink)">— Samu</b>';fx(24);setInterval(function(){fx(4)},1400)}
+</script>
+</body>
+</html>
